@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.2.2](https://github.com/piscis/nitro-web-redirect/compare/v2.2.1...v2.2.2) (2026-12-22)
+
+The redirect service runs on Nitro 3.0.261211-rc and Node.js 26.15.1. One behavior change comes with Nitro's newer srvx: a raw request path with dot segments or a backslash (`/a/../b`, `/a\b`) now gets `400` instead of a redirect to the normalized path. Browsers resolve dot segments before sending, so regular traffic is unaffected.
+
+### Dependencies
+
+* **deps:** Nitro 3.0.261211-rc (H3 2.1, srvx 1.0.10) and nitro-test-utils 4.1.0 (#102) ([26775e0](https://github.com/piscis/nitro-web-redirect/commit/26775e0e9af9472a189990f8a1fb58a7ee134215))
+* **deps:** the Docker image runs on Node.js 26.15.1 (`node:26.15.1-alpine`) (#104) ([e726b4d](https://github.com/piscis/nitro-web-redirect/commit/e726b4d73508fa60892f26f93fcc2ee78bd7cdb4))
+* **deps:** non-major tooling updates: corepack 0.37.0, eslint 10.17.0, pnpm 12.30.1, release-it 21.3.0, rimraf 6.1.6, rolldown 1.5.1 (#106) ([2c74145](https://github.com/piscis/nitro-web-redirect/commit/2c741455e761612eb89372979d4efbd7fd9b21df))
+* **deps:** non-major tooling updates: eslint 10.16.0, pnpm 12.25.1, release-it 21.1.3, rolldown 1.3.4, vitest 5.1.2 (#103) ([6b46b51](https://github.com/piscis/nitro-web-redirect/commit/6b46b5161f69b364b7534d18385921b246fe0e63))
+* **deps:** lock file maintenance, transitive updates only; clears the `cross-spawn` and `minimatch` audit advisories in the lint toolchain (#107) ([72d2525](https://github.com/piscis/nitro-web-redirect/commit/72d252557d9776a7d02126e9675484878d81c861))
+
+### Agent tooling
+
+* **ai:** the global mattpocock-skills plugin is disabled in this project (#105) ([d28f0ca](https://github.com/piscis/nitro-web-redirect/commit/d28f0ca5ed9aebd17545f21c348b33ecf73143f5))
+
 ## [2.2.1](https://github.com/piscis/nitro-web-redirect/compare/v2.2.0...v2.2.1) (2026-11-16)
 
 No change to the redirect service itself: this release records dependency and tooling updates only, and the image is functionally identical to 2.2.0.
