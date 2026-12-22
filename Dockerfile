@@ -2,7 +2,7 @@ FROM node:26.15.1-alpine AS base
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
 RUN apk --no-cache add curl wget
-RUN npm install -g corepack@0.36.0 && corepack enable
+RUN npm install -g corepack@0.37.0 && corepack enable
 COPY . /app
 WORKDIR /app
 
